@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Portal do Cliente</title>
+<title>Portal de Aprovação</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -667,18 +667,18 @@ h2 { font-size: clamp(28px, 7.4vw, 44px); font-weight: 800; letter-spacing: -0.0
 
 <main>
   <!-- 1 CAPA -->
-  <section class="hero" id="s1" aria-label="Portal do Cliente">
+  <section class="hero" id="s1" aria-label="Portal de Aprovação">
     <div class="hero-stage" id="stage">
       <div class="h-card" id="h-card">
         <div class="h-copy" id="h-copy">
-          <div class="h-top"><span class="h-dot" aria-hidden="true"></span><span class="h-label">Portal do Cliente</span></div>
+          <div class="h-top"><span class="h-dot" aria-hidden="true"></span><span class="h-label">Portal de Aprovação</span></div>
           <div class="h-text">
             <h1 id="h-title">Conteúdos aprovados <br>em um só lugar.</h1>
             <p id="h-sub">Mais fácil, mais profissional e sem conteúdo se perdendo em conversas no WhatsApp.</p>
           </div>
         </div>
       </div>
-      <div class="h-phone" id="h-phone"><div class="bob"><img src="img/iphone.webp" alt="Painel do Portal do Cliente no celular" width="900" height="1638"></div></div>
+      <div class="h-phone" id="h-phone"><div class="bob"><img src="img/iphone.webp" alt="Painel do Portal de Aprovação no celular" width="900" height="1638"></div></div>
 
       <div class="h-stat" data-side="-1"><div class="bob"><div class="contador vidro">
         <span><small>Pendentes</small><b>04</b></span>
@@ -885,7 +885,7 @@ h2 { font-size: clamp(28px, 7.4vw, 44px); font-weight: 800; letter-spacing: -0.0
 const CONFIG = {
   whatsapp: "5511954717132",          // só números com DDI+DDD
   whatsappExibido: "(11) 95471-7132", // como aparece na tela
-  mensagem: "Olá! Vi a apresentação do Portal do Cliente e quero conversar.",
+  mensagem: "Olá! Vi a apresentação do Portal de Aprovação e quero conversar.",
 };
 const PLANOS = {
   toys: { mensal: "R$ 80", gb: "15 GB", implantacao: "R$ 297", parcelas: "3x de R$ 99",
@@ -912,7 +912,7 @@ function mostraPlano(k) {
   $("#pl-pro").setAttribute("aria-pressed", k === "pro");
   const nome = k === "pro" ? "Pro" : "Toys";
   $("#pl-cta span").textContent = "Quero o plano " + nome;
-  $("#pl-cta").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("Olá! Vi a apresentação do Portal do Cliente e quero contratar o plano " + nome + ".");
+  $("#pl-cta").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("Olá! Vi a apresentação do Portal de Aprovação e quero contratar o plano " + nome + ".");
 }
 $("#pl-toys").onclick = () => mostraPlano("toys");
 $("#pl-pro").onclick = () => mostraPlano("pro");
@@ -925,7 +925,7 @@ $("#form-contato").addEventListener("submit", (e) => {
   const vazio = campos.find((c) => !c.value.trim() || (c.type === "number" && +c.value < 1));
   if (vazio) { campos.forEach((c) => c.classList.toggle("erro", !c.value.trim())); reinicia(vazio, "treme"); vazio.focus(); return; }
   campos.forEach((c) => c.classList.remove("erro"));
-  const msg = "Olá! Vi a apresentação do Portal do Cliente e quero conversar.\n\n"
+  const msg = "Olá! Vi a apresentação do Portal de Aprovação e quero conversar.\n\n"
     + "Nome: " + f.nome.value.trim() + "\nEmpresa: " + f.empresa.value.trim() + "\nQuantidade de clientes: " + f.clientes.value.trim();
   window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
 });
